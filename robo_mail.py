@@ -15,36 +15,37 @@ Content-Type: text/plain; charset="UTF-8";
 class RoboMail:
     login = ""
     password = ""
-    pathFileListMail = ""
+    pathFileListMailAccount = ""
+    pathFileListMailSacrifice = ""
     message = ""
-    def __init__(self, login:str, password:str, pathFileListMail:str, message:str):
-        self.login = login
-        self.password = password
-        self.pathFileListMail = pathFileListMail
-        self.message = MESSAGE.format(message=message)
 
-    def getSacrifice(self) -> list:
-        mails = open(self.pathFileListMail, "r").read().splitlines()
-        return mails
+def getSacrifice(pathFileListMailSacrifice) -> list:
+    mails = open(pathFileListMailSacrifice, "r").read().splitlines()
+    return mails
+
+def getDataAccount(pathFileListMailSacrifice) -> list:
+    mails = open(pathFileListMailSacrifice, "r").read().splitlines()
+    return mails
 
 
 def sendMessageOneToMane():
-    print("I need your account details which will pysh message", )
+    print("sendMessageOneToMane")
+    print("I need your account details which will pysh message")
     login = input("Please enter your login: ")
     password = getpass("Please enter your password (special app password): ")
-    pathFileListMail = input("Please enter your path file list with mail address: ") or 'list_mails.txt'
+    pathFileListMailSacrifice = input("Please enter your path file list with mail address: ") or 'list_mails.txt'
     message = input("Please enter your message: ")
-    rodoMail = RoboMail(login,password,pathFileListMail, message)
     server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
-    mails = rodoMail.getSacrifice()
-    server.login(rodoMail.login, rodoMail.password)
+    mails = getSacrifice(pathFileListMailSacrifice)
+    server.login(login, password)
     for mail in mails:
-        server.sendmail(rodoMail.login, mail, rodoMail.message)
+        server.sendmail(login, mail, message)
     server.quit()
 
 
 def sendMessageManeToOne():
     print("sendMessageOneToMane")
+    print("I need your account details which will pysh message", )
 
 
 def sendMessageManeToMane():
